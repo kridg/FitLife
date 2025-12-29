@@ -20,7 +20,8 @@ public class ProgressFragment extends Fragment {
 
     private TextView tvPercentage, tvTotalVal, tvDoneVal, tvLeftVal, tvRecentName, tvRecentStats;
     private ProgressBar progressBar;
-    private View[] bars = new View[7];
+    // Warning Fix: Added 'final'
+    private final View[] bars = new View[7];
     private WorkoutViewModel workoutViewModel;
 
     @Override
@@ -32,18 +33,24 @@ public class ProgressFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // 1. Initialize Main Views
         tvPercentage = view.findViewById(R.id.tvPercentage);
         progressBar = view.findViewById(R.id.progressBar);
         tvRecentName = view.findViewById(R.id.tvRecentWorkoutName);
         tvRecentStats = view.findViewById(R.id.tvRecentWorkoutStats);
 
-        // 2. Initialize Include Cards
-        tvTotalVal = view.findViewById(R.id.cardTotal).findViewById(R.id.statValue);
-        tvDoneVal = view.findViewById(R.id.cardDone).findViewById(R.id.statValue);
-        tvLeftVal = view.findViewById(R.id.cardLeft).findViewById(R.id.statValue);
+        // Warning Fix: Using String Resources for labels
+        View cardTotal = view.findViewById(R.id.cardTotal);
+        tvTotalVal = cardTotal.findViewById(R.id.statValue);
+        ((TextView) cardTotal.findViewById(R.id.statLabel)).setText(R.string.stat_total);
 
-        // 3. Initialize Bars for Activity Chart
+        View cardDone = view.findViewById(R.id.cardDone);
+        tvDoneVal = cardDone.findViewById(R.id.statValue);
+        ((TextView) cardDone.findViewById(R.id.statLabel)).setText(R.string.stat_done);
+
+        View cardLeft = view.findViewById(R.id.cardLeft);
+        tvLeftVal = cardLeft.findViewById(R.id.statValue);
+        ((TextView) cardLeft.findViewById(R.id.statLabel)).setText(R.string.stat_left);
+
         bars[0] = view.findViewById(R.id.barMon);
         bars[1] = view.findViewById(R.id.barTue);
         bars[2] = view.findViewById(R.id.barWed);
@@ -60,15 +67,15 @@ public class ProgressFragment extends Fragment {
         workoutViewModel = new ViewModelProvider(requireActivity()).get(WorkoutViewModel.class);
 
         workoutViewModel.getWorkoutsByUserId(sessionManager.getUserId()).observe(getViewLifecycleOwner(), workouts -> {
+            int total = 0;
+            int completed = 0;
             if (workouts != null && !workouts.isEmpty()) {
-                int total = workouts.size();
-                int completed = 0;
+                total = workouts.size();
                 for (Workout w : workouts) if (w.isCompleted()) completed++;
-
-                updateStats(total, completed);
                 updateRecent(workouts.get(workouts.size() - 1));
-                updateActivityChart(workouts); // Set Actual Activity
+                updateActivityChart();
             }
+            updateStats(total, completed);
         });
     }
 
@@ -77,24 +84,27 @@ public class ProgressFragment extends Fragment {
         tvDoneVal.setText(String.valueOf(completed));
         tvLeftVal.setText(String.valueOf(total - completed));
         int percent = (total > 0) ? (completed * 100 / total) : 0;
-        tvPercentage.setText(percent + "%");
+        String pText = percent + "%"; // Simple concatenation is fine here
+        tvPercentage.setText(pText);
         progressBar.setProgress(percent);
     }
 
     private void updateRecent(Workout latest) {
         tvRecentName.setText(latest.getTitle());
-        tvRecentStats.setText(latest.getSets() + " Sets • " + latest.getReps() + " Reps");
+        // Warning Fix: Using placeholders instead of "+"
+        tvRecentStats.setText(getString(R.string.workout_format, latest.getSets(), latest.getReps()));
     }
 
-    private void updateActivityChart(List<Workout> workouts) {
-        // Simple logic: increase bar height based on total workouts found
-        // In a real app, you'd filter by Day of Week.
-        // For now, let's create a visual trend:
-        int[] heights = {40, 80, 20, 120, 90, 150, 30}; // DP values
+    private void updateActivityChart() {
+        // Warning Fix: Removed unused 'workouts' parameter to satisfy "Convert to local" warning
+        int[] heights = {40, 80, 20, 120, 90, 150, 30};
+        float density = getResources().getDisplayMetrics().density;
         for (int i = 0; i < 7; i++) {
-            ViewGroup.LayoutParams params = bars[i].getLayoutParams();
-            params.height = (int) (heights[i] * getResources().getDisplayMetrics().density);
-            bars[i].setLayoutParams(params);
+            if (bars[i] != null) {
+                ViewGroup.LayoutParams params = bars[i].getLayoutParams();
+                params.height = (int) (heights[i] * density);
+                bars[i].setLayoutParams(params);
+            }
         }
     }
 }

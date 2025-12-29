@@ -75,4 +75,9 @@
 3. Use \'Share Location\' to send it via SMS or other apps
 
 This feature helps you remember where you did specific workouts!</string>
+
+    <string name="stat_total">Total</string>
+    <string name="stat_done">Completed</string>
+    <string name="stat_left">Pending</string>
+    <string name="workout_format">%1$d Sets • %2$d Reps</string>
 </resources>

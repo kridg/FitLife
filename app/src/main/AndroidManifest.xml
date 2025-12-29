@@ -11,6 +11,8 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -55,25 +57,11 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.MainActivity"
-            android:exported="false"
-            android:theme="@style/Theme.FitLife.NoActionBar" />
-
-        <activity
-            android:name=".ui.LoginActivity"
-            android:exported="false"
-            android:theme="@style/Theme.FitLife.NoActionBar" />
-
-        <activity
-            android:name=".ui.SignupActivity"
-            android:exported="false"
-            android:theme="@style/Theme.FitLife.NoActionBar" />
-
-        <activity
-            android:name=".ui.WorkoutListActivity"
-            android:exported="false"
-            android:theme="@style/Theme.FitLife.NoActionBar" />
+        <activity android:name=".ui.MainActivity" android:exported="false" android:theme="@style/Theme.FitLife.NoActionBar" />
+        <activity android:name=".ui.LoginActivity" android:exported="false" android:theme="@style/Theme.FitLife.NoActionBar" />
+        <activity android:name=".ui.SignupActivity" android:exported="false" android:theme="@style/Theme.FitLife.NoActionBar" />
+        <activity android:name=".ui.WorkoutListActivity" android:exported="false" android:theme="@style/Theme.FitLife.NoActionBar" />
+        <activity android:name=".ui.EditProfileActivity" android:exported="false" android:theme="@style/Theme.FitLife.NoActionBar" />
 
         <activity
             android:name=".ui.CreateWorkoutActivity"
@@ -82,9 +70,15 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ui.EditProfileActivity"
+            android:name=".ui.AllWorkoutsMapActivity"
             android:exported="false"
-            android:label="Edit Profile"
+            android:label="Workout Locations"
+            android:theme="@style/Theme.FitLife.NoActionBar" />
+
+        <activity
+            android:name=".ui.MapActivity"
+            android:exported="false"
+            android:label="Pick Location"
             android:theme="@style/Theme.FitLife.NoActionBar" />
 
     </application>
